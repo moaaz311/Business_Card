@@ -8,189 +8,98 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9edf2;--ink:#0f1b33;--muted:#53607a;--line:#cfd7e2;--panel:#fff;--card:#0f1b33;--cardtext:#f2f5fa;--accent:#f2c811;--teal:#0e9f8e;--link:#0a6f8a}
-@media (prefers-color-scheme:dark){:root{--bg:#0a1122;--ink:#e8edf6;--muted:#9aa8c2;--line:#25324d;--panel:#111b33;--card:#16264a;--link:#5fd0e6}}
+:root{--bg:#e8ecf1;--ink:#0f1b33;--muted:#53607a;--line:#c9d2de;--card:#0f1b33;--card2:#182a52;--on:#f3f6fb;--soft:#a9b8d4;--accent:#549E06;--ag:#549E06;--teal:#0e9f8e}
+@media (prefers-color-scheme:dark){:root{--bg:#090f1e;--ink:#e8edf6;--muted:#9aa8c2;--line:#26334f;--card:#14234a;--card2:#1c3263}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) 20px 60px}
-h1,h2,h3,.disp{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;margin:0}
-a{color:var(--link)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
+main{width:100%;max-width:580px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-main{max-width:760px;margin:0 auto}
-.stage{perspective:1400px;margin:28px auto 12px;max-width:560px}
-.flip{position:relative;width:100%;aspect-ratio:1.75;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);display:block;text-align:left;color:inherit;font:inherit}
+.stage{perspective:1400px}
+.flip{position:relative;display:block;width:100%;aspect-ratio:1.75;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);text-align:left;color:inherit;font:inherit}
 .flip.on{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:18px;background:var(--card);color:var(--cardtext);padding:clamp(18px,4vw,32px);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px -18px rgba(8,16,38,.55);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.face{position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,var(--card2),var(--card) 60%);color:var(--on);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 20px 44px -20px rgba(6,12,30,.6),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden;display:flex;flex-direction:column;padding:clamp(16px,4.4vw,30px) clamp(16px,4.4vw,30px) clamp(14px,3.6vw,24px) clamp(22px,5.4vw,38px)}
+.face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:clamp(6px,1.4vw,9px);background:var(--accent)}
 .back{transform:rotateY(180deg)}
-.bars{position:absolute;right:clamp(16px,4vw,30px);top:clamp(16px,4vw,30px);display:flex;align-items:flex-end;gap:5px;height:56px}
-.bars i{display:block;width:10px;background:var(--accent);border-radius:2px 2px 0 0}
-.bars i:nth-child(1){height:22px;opacity:.55}.bars i:nth-child(2){height:36px;opacity:.7}.bars i:nth-child(3){height:30px;opacity:.85}.bars i:nth-child(4){height:56px}
-.name{font-size:clamp(26px,6.4vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
-.role{font-size:clamp(14px,3.2vw,17px);margin-top:8px;color:#c4cfe3}
-.meta{font-size:clamp(12px,2.8vw,14px);color:#9fb0cf}
-.hint{font-size:12px;color:#9fb0cf}
-.bk{display:flex;gap:clamp(10px,3vw,20px);align-items:center;justify-content:space-between}
-.bl{min-width:0;flex:1}
-.qc{flex:none;text-align:center;font-size:11px;color:#9fb0cf}
-#qrcard{background:#fff;padding:5px;border-radius:8px;line-height:0;width:clamp(78px,22vw,104px);height:clamp(78px,22vw,104px)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.mono{width:clamp(34px,8vw,44px);aspect-ratio:1;border-radius:9px;background:var(--accent);color:#0f1b33;display:grid;place-items:center;font:800 clamp(14px,3.4vw,18px) "Bricolage Grotesque",sans-serif;letter-spacing:.02em}
+.loc{font-size:clamp(11px,2.6vw,13px);color:var(--soft);letter-spacing:.04em}
+.mid{margin-top:auto;margin-bottom:auto}
+.name{font:800 clamp(24px,6.6vw,38px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0}
+.role{margin-top:clamp(6px,1.6vw,10px);font-size:clamp(13px,3.2vw,17px);font-weight:500}
+.role span{color:var(--soft);font-weight:400}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:clamp(8px,2vw,12px);font-size:clamp(10.5px,2.5vw,13px);color:var(--soft)}
+.foot em{font-style:normal;color:var(--ag);white-space:nowrap}
+.lbl{font:600 clamp(10px,2.4vw,12px) "IBM Plex Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ag)}
+.bk{flex:1;display:flex;gap:clamp(12px,3vw,22px);align-items:center;margin-top:clamp(8px,2vw,14px);min-height:0}
+.rows{flex:1;min-width:0;display:grid;gap:clamp(6px,1.8vw,12px)}
+a.row{color:inherit;text-decoration:none;display:block}
+a.row:hover span{text-decoration:underline}
+.row small{display:block;font-size:clamp(9.5px,2.2vw,11px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);line-height:1.2}
+.row span{display:block;font-size:clamp(12px,3vw,15px);line-height:1.3;word-break:break-all}
+.qc{flex:none;text-align:center;font-size:clamp(9.5px,2.2vw,11px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+#qrcard{background:#fff;padding:5px;border-radius:8px;line-height:0;width:clamp(70px,21vw,104px);height:clamp(70px,21vw,104px);margin-bottom:5px}
 #qrcard canvas,#qrcard img{width:100%!important;height:100%!important}
-.back ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.8vw,12px);font-size:clamp(13px,3.1vw,16px)}
-.back li{display:flex;gap:12px;align-items:baseline}
-.back b{font-weight:500;color:var(--accent);min-width:64px}
-.back span{word-break:break-all}
-.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 8px}
-.btn{font:500 15px "IBM Plex Sans",sans-serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
-.btn.main{background:var(--accent);border-color:var(--accent);color:#0f1b33}
-.btn:hover{transform:translateY(-1px)}
-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,28px);margin-top:22px}
-h2{font-size:22px;margin-bottom:12px}
-p{margin:0 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
-.sk{display:grid;gap:12px}
-.sk div{display:grid;gap:6px}
-.sk h3{font-size:15px;color:var(--muted);font-weight:700}
-.proj{padding:14px 0;border-top:1px solid var(--line)}
-.proj:first-of-type{border-top:0;padding-top:0}
-.proj h3{font-size:18px}
-.proj .t{font-size:13px;color:var(--muted);margin-bottom:4px}
-.links a{margin-right:14px;font-size:14px}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
-@media (max-width:480px){.back b{display:none}}
-@media (prefers-reduced-motion:reduce){.flip{transition:none}.btn:hover{transform:none}}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.btn{font:500 14px "IBM Plex Sans",sans-serif;padding:11px 8px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--ink)}
+.btn.main{grid-column:1/-1;background:var(--accent);border-color:var(--accent);color:#0f1b33;font-weight:600;font-size:15px;padding:13px}
+.btn.main:hover{filter:brightness(.94)}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+@media (max-width:480px){.flip{aspect-ratio:1.5}.tools{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}}
 </style>
 </head>
 <body>
 <main>
 <div class="stage">
-  <button class="flip" id="card" aria-pressed="false" aria-label="Business card. Press to flip between front and contact details.">
+  <div class="flip" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Business card. Press to flip between front and contact details.">
     <div class="face front">
-      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div>
-        <h1 class="name">Moaaz Achraf<br>Sophy</h1>
-        <div class="role">Sales Data Analyst · Youssef Allam Group</div>
+      <div class="top"><div class="mono" aria-hidden="true">MA</div><div class="loc">CAIRO, EGYPT</div></div>
+      <div class="mid">
+        <h1 class="name">Moaaz Achraf Sophy</h1>
+        <div class="role">Sales Data Analyst <span>· Youssef Allam Group</span></div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px">
-        <span class="meta">Cairo, Egypt</span>
-        <span class="hint">Tap to flip</span>
-      </div>
+      <div class="foot"><span>Power BI · SQL Server · Python</span><em>Tap to flip ↻</em></div>
     </div>
     <div class="face back">
+      <div class="lbl">Contact</div>
       <div class="bk">
-      <div class="bl">
-      <div class="disp" style="font-weight:700;font-size:clamp(16px,4vw,20px);margin-bottom:clamp(6px,2vw,12px)">Let’s talk data</div>
-      <ul>
-        <li><b>Email</b><span>moaazachraf503@gmail.com</span></li>
-        <li><b>Phone</b><span>+20 111 694 5268</span></li>
-        <li><b>LinkedIn</b><span>linkedin.com/in/moaaz-achraf</span></li>
-        <li><b>GitHub</b><span>github.com/moaaz311</span></li>
-      </ul>
+        <div class="rows">
+          <a class="row" href="mailto:moaazachraf503@gmail.com"><small>Email</small><span>moaazachraf503@gmail.com</span></a>
+          <a class="row" href="tel:+201116945268"><small>Phone</small><span>+20 111 694 5268</span></a>
+          <a class="row" href="https://www.linkedin.com/in/moaaz-achraf" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/moaaz-achraf</span></a>
+          <a class="row" href="https://portfolio-bay-five-76.vercel.app" target="_blank" rel="noopener"><small>Portfolio</small><span>portfolio-bay-five-76.vercel.app</span></a>
+        </div>
+        <div class="qc" aria-label="QR code that opens this card"><div id="qrcard"></div>Scan me</div>
       </div>
-      <div class="qc" aria-label="QR code that opens this card"><div id="qrcard"></div><small>Scan me</small></div>
-      </div>
-      <span class="hint">Tap to flip back</span>
     </div>
-  </button>
+  </div>
 </div>
 
 <div class="tools">
   <a class="btn main" href="mailto:moaazachraf503@gmail.com">Email me</a>
   <a class="btn" href="tel:+201116945268">Call</a>
   <a class="btn" href="https://www.linkedin.com/in/moaaz-achraf" target="_blank" rel="noopener">LinkedIn</a>
-  <a class="btn" href="https://github.com/moaaz311" target="_blank" rel="noopener">GitHub</a>
-  <button class="btn" id="vcf">Save contact</button>
+  <a class="btn" href="https://portfolio-bay-five-76.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+  <a class="btn" id="vcf" href="#" download="Moaaz-Achraf-Sophy.vcf">Save contact</a>
 </div>
-
-<section id="qr" style="text-align:center">
-  <h2>Scan to share</h2>
-  <p style="color:var(--muted)">Point a phone camera at this code to open my card.</p>
-  <div id="qrbox" style="display:inline-block;background:#fff;padding:14px;border-radius:12px;border:1px solid var(--line);min-height:100px;min-width:100px"></div>
-  <div class="tools"><button class="btn" id="qrdl">Download QR code</button></div>
-</section>
-
-<section>
-  <h2>About</h2>
-  <p>Sales Data Analyst at Youssef Allam Group since November 2026. ITI Power BI Development graduate with a B.Sc. in Computer and Artificial Intelligence (Banha University). I turn sales data into clear reports and dashboards, backed by SQL Server data warehouses, SSIS ETL pipelines, SSAS cubes, SSRS reports and Power BI.</p>
-</section>
-
-<section>
-  <h2>Skills</h2>
-  <div class="sk">
-    <div><h3>BI and visualization</h3><ul class="chips"><li>Power BI</li><li>DAX</li><li>Power Query / M</li><li>Paginated Reports</li><li>SSRS</li><li>Tableau</li></ul></div>
-    <div><h3>Data modeling and databases</h3><ul class="chips"><li>Star schema</li><li>Data warehousing</li><li>OLAP cubes</li><li>SQL Server</li><li>T-SQL</li></ul></div>
-    <div><h3>Data engineering</h3><ul class="chips"><li>SSIS</li><li>SSAS</li><li>ETL / ELT</li><li>Python</li><li>Pandas</li><li>dbt</li></ul></div>
-    <div><h3>Cloud and automation</h3><ul class="chips"><li>Microsoft Fabric</li><li>Azure</li><li>Power Automate</li><li>Power BI REST API</li><li>SharePoint</li></ul></div>
-  </div>
-</section>
-
-<section>
-  <h2>Selected projects</h2>
-  <div class="proj">
-    <h3>Egypt EconLens</h3>
-    <div class="t">Economic intelligence and supply chain analytics platform</div>
-    <p>Unified trade, macroeconomic and supply-chain data (2019–2025) in a SQL Server star schema with SSIS ETL, a Flask app, embedded Power BI reports, Power Automate workflows and a natural-language AI Copilot that turns questions into validated SQL.</p>
-    <div class="links"><a href="https://final-project-app-nine.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/moaaz311/FinalProjectAPP" target="_blank" rel="noopener">Repository</a></div>
-  </div>
-  <div class="proj">
-    <h3>LaLiga Match Intelligence</h3>
-    <div class="t">Python, Pandas, SQL Server, Power BI</div>
-    <p>Python ETL pipeline consolidating 380 fixtures, 20 clubs and 770+ player records into a SQL Server star schema.</p>
-    <div class="links"><a href="https://github.com/moaaz311/LaLiga-Match-Intelligence-Analytics" target="_blank" rel="noopener">Repository</a></div>
-  </div>
-  <div class="proj">
-    <h3>Bank Customer Churn Prediction</h3>
-    <div class="t">Python, XGBoost, Streamlit</div>
-    <p>96.8% accuracy and 0.99 ROC-AUC on 10,127 customers, with a Streamlit app for real-time scoring.</p>
-    <div class="links"><a href="https://github.com/moaaz311/churn_prediction_app" target="_blank" rel="noopener">Repository</a></div>
-  </div>
-  <div class="proj">
-    <h3>SSAS Sales Analysis Cubes</h3>
-    <div class="t">SQL Server, SSAS, OLAP</div>
-    <p>Three OLAP cubes over a FactSales star schema with five dimensions.</p>
-    <div class="links"><a href="https://github.com/moaaz311/SSAS_Sales_Analysis__Projects" target="_blank" rel="noopener">Repository</a></div>
-  </div>
-  <div class="proj">
-    <h3>Dashboards</h3>
-    <div class="t">Power BI and Tableau</div>
-    <p>Business Sales Overview, Flight Delay Analysis, Real Madrid Season Analysis and UK Bank Customers Segmentation.</p>
-    <div class="links"><a href="https://github.com/moaaz311?tab=repositories" target="_blank" rel="noopener">All repositories</a></div>
-  </div>
-</section>
-
-<section>
-  <h2>Experience and education</h2>
-  <p><strong>Sales Data Analyst, Youssef Allam Group</strong><br>Nov 2026 – Present. Analyzing sales data and building reports and dashboards that support business decisions.</p>
-  <p><strong>Power BI Developer Intern, ITI Menoufia</strong><br>Jan 2026 – May 2026. 480-hour intensive Business Intelligence and Analytics Engineering program.</p>
-  <p><strong>B.Sc. Computer and Artificial Intelligence, Banha University</strong><br>2021 – 2025. Information Security and Digital Forensics.</p>
-  <p>Languages: Arabic (native), English (good).</p>
-</section>
-
-<footer>© <span id="y"></span> Moaaz Achraf Sophy</footer>
+<div class="note">Tap the card to see contact details and QR code</div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
-var box=document.getElementById('qrbox'),btn=document.getElementById('qrdl');
-if(typeof QRCode==='undefined'){document.getElementById('qr').style.display='none';return}
-var url=location.href.split('#')[0];
-new QRCode(document.getElementById('qrcard'),{text:url,width:128,height:128,colorDark:'#0f1b33',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f1b33',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
-btn.addEventListener('click',function(){
-var cv=box.querySelector('canvas');if(!cv)return;
-var a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='moaaz-card-qr.png';document.body.appendChild(a);a.click();a.remove();
-});
+if(typeof QRCode==='undefined')return;
+new QRCode(document.getElementById('qrcard'),{text:location.href.split('#')[0],width:128,height:128,colorDark:'#0f1b33',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
 })();
-</script>
-<script>
 var c=document.getElementById('card');
-c.addEventListener('click',function(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on)});
-document.getElementById('y').textContent=new Date().getFullYear();
-document.getElementById('vcf').addEventListener('click',function(){
-var v='BEGIN:VCARD\nVERSION:3.0\nFN:Moaaz Achraf Sophy\nN:Sophy;Moaaz Achraf;;;\nTITLE:Sales Data Analyst\nORG:Youssef Allam Group\nTEL;TYPE=CELL:+201116945268\nEMAIL:moaazachraf503@gmail.com\nURL:https://www.linkedin.com/in/moaaz-achraf\nURL:https://github.com/moaaz311\nADR:;;;Cairo;;;Egypt\nEND:VCARD';
-var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Moaaz-Achraf-Sophy.vcf';document.body.appendChild(a);a.click();a.remove();
-});
+function flip(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on)}
+c.addEventListener('click',function(e){if(e.target.closest('a'))return;flip()});
+c.addEventListener('keydown',function(e){if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip()}});
+var v='BEGIN:VCARD\nVERSION:3.0\nFN:Moaaz Achraf Sophy\nN:Sophy;Moaaz Achraf;;;\nTITLE:Sales Data Analyst\nORG:Youssef Allam Group\nTEL;TYPE=CELL:+201116945268\nEMAIL:moaazachraf503@gmail.com\nURL:https://www.linkedin.com/in/moaaz-achraf\nURL:https://github.com/moaaz311\nURL:https://portfolio-bay-five-76.vercel.app\nADR:;;;Cairo;;;Egypt\nEND:VCARD';
+document.getElementById('vcf').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(v);
 </script>
 </body>
 </html>
