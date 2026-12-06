@@ -31,6 +31,11 @@ main{max-width:760px;margin:0 auto}
 .role{font-size:clamp(14px,3.2vw,17px);margin-top:8px;color:#c4cfe3}
 .meta{font-size:clamp(12px,2.8vw,14px);color:#9fb0cf}
 .hint{font-size:12px;color:#9fb0cf}
+.bk{display:flex;gap:clamp(10px,3vw,20px);align-items:center;justify-content:space-between}
+.bl{min-width:0;flex:1}
+.qc{flex:none;text-align:center;font-size:11px;color:#9fb0cf}
+#qrcard{background:#fff;padding:5px;border-radius:8px;line-height:0;width:clamp(78px,22vw,104px);height:clamp(78px,22vw,104px)}
+#qrcard canvas,#qrcard img{width:100%!important;height:100%!important}
 .back ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.8vw,12px);font-size:clamp(13px,3.1vw,16px)}
 .back li{display:flex;gap:12px;align-items:baseline}
 .back b{font-weight:500;color:var(--accent);min-width:64px}
@@ -53,6 +58,7 @@ p{margin:0 0 10px}
 .proj .t{font-size:13px;color:var(--muted);margin-bottom:4px}
 .links a{margin-right:14px;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+@media (max-width:480px){.back b{display:none}}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
@@ -72,13 +78,18 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
       </div>
     </div>
     <div class="face back">
-      <div class="disp" style="font-weight:700;font-size:clamp(16px,4vw,20px)">Let’s talk data</div>
+      <div class="bk">
+      <div class="bl">
+      <div class="disp" style="font-weight:700;font-size:clamp(16px,4vw,20px);margin-bottom:clamp(6px,2vw,12px)">Let’s talk data</div>
       <ul>
         <li><b>Email</b><span>moaazachraf503@gmail.com</span></li>
         <li><b>Phone</b><span>+20 111 694 5268</span></li>
         <li><b>LinkedIn</b><span>linkedin.com/in/moaaz-achraf</span></li>
         <li><b>GitHub</b><span>github.com/moaaz311</span></li>
       </ul>
+      </div>
+      <div class="qc" aria-label="QR code that opens this card"><div id="qrcard"></div><small>Scan me</small></div>
+      </div>
       <span class="hint">Tap to flip back</span>
     </div>
   </button>
@@ -91,6 +102,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
   <a class="btn" href="https://github.com/moaaz311" target="_blank" rel="noopener">GitHub</a>
   <button class="btn" id="vcf">Save contact</button>
 </div>
+
+<section id="qr" style="text-align:center">
+  <h2>Scan to share</h2>
+  <p style="color:var(--muted)">Point a phone camera at this code to open my card.</p>
+  <div id="qrbox" style="display:inline-block;background:#fff;padding:14px;border-radius:12px;border:1px solid var(--line);min-height:100px;min-width:100px"></div>
+  <div class="tools"><button class="btn" id="qrdl">Download QR code</button></div>
+</section>
 
 <section>
   <h2>About</h2>
@@ -151,6 +169,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 
 <footer>© <span id="y"></span> Moaaz Achraf Sophy</footer>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+var box=document.getElementById('qrbox'),btn=document.getElementById('qrdl');
+if(typeof QRCode==='undefined'){document.getElementById('qr').style.display='none';return}
+var url=location.href.split('#')[0];
+new QRCode(document.getElementById('qrcard'),{text:url,width:128,height:128,colorDark:'#0f1b33',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f1b33',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+btn.addEventListener('click',function(){
+var cv=box.querySelector('canvas');if(!cv)return;
+var a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='moaaz-card-qr.png';document.body.appendChild(a);a.click();a.remove();
+});
+})();
+</script>
 <script>
 var c=document.getElementById('card');
 c.addEventListener('click',function(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on)});
