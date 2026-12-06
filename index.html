@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moaaz Achraf Sophy | Junior BI Developer & Data Analyst</title>
+<meta name="description" content="Junior BI Developer and Data Analyst. SQL Server, SSIS, SSAS, Power BI, Python. Based in Cairo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf2;--ink:#0f1b33;--muted:#53607a;--line:#cfd7e2;--panel:#fff;--card:#0f1b33;--cardtext:#f2f5fa;--accent:#f2c811;--teal:#0e9f8e;--link:#0a6f8a}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1122;--ink:#e8edf6;--muted:#9aa8c2;--line:#25324d;--panel:#111b33;--card:#16264a;--link:#5fd0e6}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) 20px 60px}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;margin:0}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+main{max-width:760px;margin:0 auto}
+.stage{perspective:1400px;margin:28px auto 12px;max-width:560px}
+.flip{position:relative;width:100%;aspect-ratio:1.75;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);display:block;text-align:left;color:inherit;font:inherit}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;background:var(--card);color:var(--cardtext);padding:clamp(18px,4vw,32px);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px -18px rgba(8,16,38,.55);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.back{transform:rotateY(180deg)}
+.bars{position:absolute;right:clamp(16px,4vw,30px);top:clamp(16px,4vw,30px);display:flex;align-items:flex-end;gap:5px;height:56px}
+.bars i{display:block;width:10px;background:var(--accent);border-radius:2px 2px 0 0}
+.bars i:nth-child(1){height:22px;opacity:.55}.bars i:nth-child(2){height:36px;opacity:.7}.bars i:nth-child(3){height:30px;opacity:.85}.bars i:nth-child(4){height:56px}
+.name{font-size:clamp(26px,6.4vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.role{font-size:clamp(14px,3.2vw,17px);margin-top:8px;color:#c4cfe3}
+.meta{font-size:clamp(12px,2.8vw,14px);color:#9fb0cf}
+.hint{font-size:12px;color:#9fb0cf}
+.back ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.8vw,12px);font-size:clamp(13px,3.1vw,16px)}
+.back li{display:flex;gap:12px;align-items:baseline}
+.back b{font-weight:500;color:var(--accent);min-width:64px}
+.back span{word-break:break-all}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 8px}
+.btn{font:500 15px "IBM Plex Sans",sans-serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#0f1b33}
+.btn:hover{transform:translateY(-1px)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,28px);margin-top:22px}
+h2{font-size:22px;margin-bottom:12px}
+p{margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.sk{display:grid;gap:12px}
+.sk div{display:grid;gap:6px}
+.sk h3{font-size:15px;color:var(--muted);font-weight:700}
+.proj{padding:14px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3{font-size:18px}
+.proj .t{font-size:13px;color:var(--muted);margin-bottom:4px}
+.links a{margin-right:14px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="stage">
+  <button class="flip" id="card" aria-pressed="false" aria-label="Business card. Press to flip between front and contact details.">
+    <div class="face front">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h1 class="name">Moaaz Achraf<br>Sophy</h1>
+        <div class="role">Junior BI Developer · Data Analyst</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px">
+        <span class="meta">Cairo, Egypt · open to relocate</span>
+        <span class="hint">Tap to flip</span>
+      </div>
+    </div>
+    <div class="face back">
+      <div class="disp" style="font-weight:700;font-size:clamp(16px,4vw,20px)">Let’s talk data</div>
+      <ul>
+        <li><b>Email</b><span>moaazachraf503@gmail.com</span></li>
+        <li><b>Phone</b><span>+20 111 694 5268</span></li>
+        <li><b>LinkedIn</b><span>linkedin.com/in/moaaz-achraf</span></li>
+        <li><b>GitHub</b><span>github.com/moaaz311</span></li>
+      </ul>
+      <span class="hint">Tap to flip back</span>
+    </div>
+  </button>
+</div>
+
+<div class="tools">
+  <a class="btn main" href="mailto:moaazachraf503@gmail.com">Email me</a>
+  <a class="btn" href="tel:+201116945268">Call</a>
+  <a class="btn" href="https://www.linkedin.com/in/moaaz-achraf" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="https://github.com/moaaz311" target="_blank" rel="noopener">GitHub</a>
+  <button class="btn" id="vcf">Save contact</button>
+</div>
+
+<section>
+  <h2>About</h2>
+  <p>ITI Power BI Development graduate and B.Sc. in Computer and Artificial Intelligence (Banha University). I build end-to-end BI solutions: SQL Server data warehouses, SSIS ETL pipelines, SSAS cubes, SSRS reports and Power BI dashboards.</p>
+  <p>Open to on-site roles in Cairo and happy to relocate across Egypt.</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="sk">
+    <div><h3>BI and visualization</h3><ul class="chips"><li>Power BI</li><li>DAX</li><li>Power Query / M</li><li>Paginated Reports</li><li>SSRS</li><li>Tableau</li></ul></div>
+    <div><h3>Data modeling and databases</h3><ul class="chips"><li>Star schema</li><li>Data warehousing</li><li>OLAP cubes</li><li>SQL Server</li><li>T-SQL</li></ul></div>
+    <div><h3>Data engineering</h3><ul class="chips"><li>SSIS</li><li>SSAS</li><li>ETL / ELT</li><li>Python</li><li>Pandas</li><li>dbt</li></ul></div>
+    <div><h3>Cloud and automation</h3><ul class="chips"><li>Microsoft Fabric</li><li>Azure</li><li>Power Automate</li><li>Power BI REST API</li><li>SharePoint</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Selected projects</h2>
+  <div class="proj">
+    <h3>Egypt EconLens</h3>
+    <div class="t">Economic intelligence and supply chain analytics platform</div>
+    <p>Unified trade, macroeconomic and supply-chain data (2019–2025) in a SQL Server star schema with SSIS ETL, a Flask app, embedded Power BI reports, Power Automate workflows and a natural-language AI Copilot that turns questions into validated SQL.</p>
+    <div class="links"><a href="https://final-project-app-nine.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/moaaz311/FinalProjectAPP" target="_blank" rel="noopener">Repository</a></div>
+  </div>
+  <div class="proj">
+    <h3>LaLiga Match Intelligence</h3>
+    <div class="t">Python, Pandas, SQL Server, Power BI</div>
+    <p>Python ETL pipeline consolidating 380 fixtures, 20 clubs and 770+ player records into a SQL Server star schema.</p>
+    <div class="links"><a href="https://github.com/moaaz311/LaLiga-Match-Intelligence-Analytics" target="_blank" rel="noopener">Repository</a></div>
+  </div>
+  <div class="proj">
+    <h3>Bank Customer Churn Prediction</h3>
+    <div class="t">Python, XGBoost, Streamlit</div>
+    <p>96.8% accuracy and 0.99 ROC-AUC on 10,127 customers, with a Streamlit app for real-time scoring.</p>
+    <div class="links"><a href="https://github.com/moaaz311/churn_prediction_app" target="_blank" rel="noopener">Repository</a></div>
+  </div>
+  <div class="proj">
+    <h3>SSAS Sales Analysis Cubes</h3>
+    <div class="t">SQL Server, SSAS, OLAP</div>
+    <p>Three OLAP cubes over a FactSales star schema with five dimensions.</p>
+    <div class="links"><a href="https://github.com/moaaz311/SSAS_Sales_Analysis__Projects" target="_blank" rel="noopener">Repository</a></div>
+  </div>
+  <div class="proj">
+    <h3>Dashboards</h3>
+    <div class="t">Power BI and Tableau</div>
+    <p>Business Sales Overview, Flight Delay Analysis, Real Madrid Season Analysis and UK Bank Customers Segmentation.</p>
+    <div class="links"><a href="https://github.com/moaaz311?tab=repositories" target="_blank" rel="noopener">All repositories</a></div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience and education</h2>
+  <p><strong>Power BI Developer Intern, ITI Menoufia</strong><br>Jan 2026 – May 2026. 480-hour intensive Business Intelligence and Analytics Engineering program.</p>
+  <p><strong>B.Sc. Computer and Artificial Intelligence, Banha University</strong><br>2021 – 2025. Information Security and Digital Forensics.</p>
+  <p>Languages: Arabic (native), English (good).</p>
+</section>
+
+<footer>© <span id="y"></span> Moaaz Achraf Sophy</footer>
+</main>
+<script>
+var c=document.getElementById('card');
+c.addEventListener('click',function(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on)});
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('vcf').addEventListener('click',function(){
+var v='BEGIN:VCARD\nVERSION:3.0\nFN:Moaaz Achraf Sophy\nN:Sophy;Moaaz Achraf;;;\nTITLE:Junior BI Developer | Data Analyst\nTEL;TYPE=CELL:+201116945268\nEMAIL:moaazachraf503@gmail.com\nURL:https://www.linkedin.com/in/moaaz-achraf\nURL:https://github.com/moaaz311\nADR:;;;Cairo;;;Egypt\nEND:VCARD';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Moaaz-Achraf-Sophy.vcf';document.body.appendChild(a);a.click();a.remove();
+});
+</script>
+</body>
+</html>
