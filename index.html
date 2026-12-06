@@ -85,7 +85,9 @@ a.row:hover span{text-decoration:underline}
   <a class="btn" href="https://www.linkedin.com/in/moaaz-achraf" target="_blank" rel="noopener">LinkedIn</a>
   <a class="btn" href="https://portfolio-bay-five-76.vercel.app" target="_blank" rel="noopener">Portfolio</a>
   <a class="btn" id="vcf" href="#" download="Moaaz-Achraf-Sophy.vcf">Save contact</a>
+  <button class="btn" id="nfc" type="button" hidden style="grid-column:1/-1">Write card link to an NFC tag</button>
 </div>
+<div class="note" id="nfcmsg" role="status" hidden></div>
 <div class="note">Tap the card to see contact details and QR code</div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -99,6 +101,15 @@ function flip(){var on=c.classList.toggle('on');c.setAttribute('aria-pressed',on
 c.addEventListener('click',function(e){if(e.target.closest('a'))return;flip()});
 c.addEventListener('keydown',function(e){if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip()}});
 var v='BEGIN:VCARD\nVERSION:3.0\nFN:Moaaz Achraf Sophy\nN:Sophy;Moaaz Achraf;;;\nTITLE:Sales Data Analyst\nORG:Youssef Allam Group\nTEL;TYPE=CELL:+201116945268\nEMAIL:moaazachraf503@gmail.com\nURL:https://www.linkedin.com/in/moaaz-achraf\nURL:https://github.com/moaaz311\nURL:https://portfolio-bay-five-76.vercel.app\nADR:;;;Cairo;;;Egypt\nEND:VCARD';
+var nb=document.getElementById('nfc'),nm=document.getElementById('nfcmsg');
+function say(t){nm.hidden=false;nm.textContent=t}
+if('NDEFReader' in window&&location.protocol==='https:'){
+nb.hidden=false;
+nb.addEventListener('click',async function(){
+say('Hold an NFC tag against the back of your phone...');
+try{var r=new NDEFReader();await r.write({records:[{recordType:'url',data:location.href.split('#')[0]}]});say('Done. The tag now opens your card.')}
+catch(e){say('Could not write the tag. Check that NFC is on and try again.')}
+});}
 document.getElementById('vcf').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(v);
 </script>
 </body>
